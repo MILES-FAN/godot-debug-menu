@@ -504,10 +504,15 @@ func _pacing_graph_draw() -> void:
 	var font := pacing_graph.get_theme_default_font()
 	if font != null:
 		var lx := plot_w + 4.0
-		pacing_graph.draw_string(font, Vector2(lx, 10.0), "0", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PACING_BORDER_COLOR)
-		pacing_graph.draw_string(font, Vector2(lx, y60 + 3.0), "16.7", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.65, 0.96, 0.72, 0.92))
-		pacing_graph.draw_string(font, Vector2(lx, y30 + 3.0), "33.3", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(1.0, 0.85, 0.48, 0.92))
-		pacing_graph.draw_string(font, Vector2(lx, plot_h), "50", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PACING_BORDER_COLOR)
+		var ticks := [
+			[Vector2(lx, 10.0), "0", PACING_BORDER_COLOR],
+			[Vector2(lx, y60 + 3.0), "16.7", Color(0.65, 0.96, 0.72, 0.95)],
+			[Vector2(lx, y30 + 3.0), "33.3", Color(1.0, 0.85, 0.48, 0.95)],
+			[Vector2(lx, plot_h), "50", PACING_BORDER_COLOR],
+		]
+		for t: Array in ticks:
+			pacing_graph.draw_string_outline(font, t[0], t[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color.BLACK)
+			pacing_graph.draw_string(font, t[0], t[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 10, t[2])
 
 
 func _process(delta: float) -> void:
