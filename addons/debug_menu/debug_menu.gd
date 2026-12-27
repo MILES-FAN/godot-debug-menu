@@ -54,7 +54,7 @@ const PACING_SUMMARY_INTERVAL_SEC = 0.25
 const PACING_LABEL_WIDTH = 30.0
 
 const UNAVAILABLE_COLOR = Color(0.75, 0.78, 0.85, 0.85)
-const PACING_WAVE_COLOR = Color.from_rgba8(56, 224, 248)
+const PACING_WAVE_COLOR = Color(0.22, 0.878, 0.973, 1.0)
 const PACING_BG_COLOR = Color(0.0, 0.0, 0.0, 0.38)
 const PACING_BORDER_COLOR = Color(1.0, 1.0, 1.0, 0.85)
 const PACING_CENTER_COLOR = Color(1.0, 1.0, 1.0, 0.30)
